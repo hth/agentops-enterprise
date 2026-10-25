@@ -10,6 +10,12 @@ spring:
       ddl-auto: validate
     open-in-view: false
 
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        model: ${OPENAI_MODEL}
+
   security:
     oauth2:
       resourceserver:
