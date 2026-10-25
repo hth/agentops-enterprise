@@ -1,5 +1,6 @@
 package com.agentops.repository;
 
+import com.agentops.common.MessageStatus;
 import com.agentops.domain.conversation.Conversation;
 import com.agentops.domain.conversation.Message;
 import com.agentops.domain.identity.AppUser;
@@ -67,7 +68,7 @@ class MessageRepositoryTest {
         Conversation conversation = createTestConversation(tenant.getId(), user.getId());
         UUID tenantId = tenant.getId();
         UUID conversationId = conversation.getId();
-        Message message = Message.create(tenantId, conversationId, "USER", "Hello, world!");
+        Message message = Message.create(tenantId, conversationId, "USER", "Hello, world!", MessageStatus.COMPLETED.name());
 
         // When
         Message saved = messageRepository.save(message);
@@ -93,9 +94,9 @@ class MessageRepositoryTest {
         Conversation conv2 = createTestConversation(tenantId, user.getId());
         UUID convId1 = conv1.getId();
         UUID convId2 = conv2.getId();
-        Message msg1 = Message.create(tenantId, convId1, "USER", "Message 1");
-        Message msg2 = Message.create(tenantId, convId1, "ASSISTANT", "Response 1");
-        Message msg3 = Message.create(tenantId, convId2, "USER", "Message 3");
+        Message msg1 = Message.create(tenantId, convId1, "USER", "Message 1", MessageStatus.COMPLETED.name());
+        Message msg2 = Message.create(tenantId, convId1, "ASSISTANT", "Response 1", MessageStatus.COMPLETED.name());
+        Message msg3 = Message.create(tenantId, convId2, "USER", "Message 3", MessageStatus.COMPLETED.name());
         messageRepository.saveAll(List.of(msg1, msg2, msg3));
 
         // When
@@ -119,9 +120,9 @@ class MessageRepositoryTest {
         Conversation conv2 = createTestConversation(tenant2.getId(), user2.getId());
         UUID tenantId1 = tenant1.getId();
         UUID tenantId2 = tenant2.getId();
-        Message msg1 = Message.create(tenantId1, conv1.getId(), "USER", "Tenant1 Msg 1");
-        Message msg2 = Message.create(tenantId1, conv1.getId(), "ASSISTANT", "Tenant1 Msg 2");
-        Message msg3 = Message.create(tenantId2, conv2.getId(), "USER", "Tenant2 Msg");
+        Message msg1 = Message.create(tenantId1, conv1.getId(), "USER", "Tenant1 Msg 1", MessageStatus.COMPLETED.name());
+        Message msg2 = Message.create(tenantId1, conv1.getId(), "ASSISTANT", "Tenant1 Msg 2", MessageStatus.COMPLETED.name());
+        Message msg3 = Message.create(tenantId2, conv2.getId(), "USER", "Tenant2 Msg", MessageStatus.COMPLETED.name());
         messageRepository.saveAll(List.of(msg1, msg2, msg3));
 
         // When
@@ -144,9 +145,9 @@ class MessageRepositoryTest {
         Conversation conv2 = createTestConversation(tenantId, user.getId());
         UUID convId1 = conv1.getId();
         UUID convId2 = conv2.getId();
-        Message msg1 = Message.create(tenantId, convId1, "USER", "Conv1 Msg 1");
-        Message msg2 = Message.create(tenantId, convId1, "ASSISTANT", "Conv1 Msg 2");
-        Message msg3 = Message.create(tenantId, convId2, "USER", "Conv2 Msg");
+        Message msg1 = Message.create(tenantId, convId1, "USER", "Conv1 Msg 1", MessageStatus.COMPLETED.name());
+        Message msg2 = Message.create(tenantId, convId1, "ASSISTANT", "Conv1 Msg 2", MessageStatus.COMPLETED.name());
+        Message msg3 = Message.create(tenantId, convId2, "USER", "Conv2 Msg", MessageStatus.COMPLETED.name());
         messageRepository.saveAll(List.of(msg1, msg2, msg3));
 
         // When
@@ -167,9 +168,9 @@ class MessageRepositoryTest {
         UUID tenantId = tenant.getId();
         Conversation conv = createTestConversation(tenantId, user.getId());
         UUID conversationId = conv.getId();
-        Message msg1 = Message.create(tenantId, conversationId, "USER", "What is AI?");
-        Message msg2 = Message.create(tenantId, conversationId, "ASSISTANT", "AI is artificial intelligence.");
-        Message msg3 = Message.create(tenantId, conversationId, "USER", "Can you explain more?");
+        Message msg1 = Message.create(tenantId, conversationId, "USER", "What is AI?", MessageStatus.COMPLETED.name());
+        Message msg2 = Message.create(tenantId, conversationId, "ASSISTANT", "AI is artificial intelligence.", MessageStatus.COMPLETED.name());
+        Message msg3 = Message.create(tenantId, conversationId, "USER", "Can you explain more?", MessageStatus.COMPLETED.name());
         messageRepository.saveAll(List.of(msg1, msg2, msg3));
 
         // When
@@ -189,9 +190,9 @@ class MessageRepositoryTest {
         UUID tenantId = tenant.getId();
         Conversation conv = createTestConversation(tenantId, user.getId());
         UUID conversationId = conv.getId();
-        Message userMsg = Message.create(tenantId, conversationId, "USER", "User message");
-        Message assistantMsg = Message.create(tenantId, conversationId, "ASSISTANT", "Assistant message");
-        Message systemMsg = Message.create(tenantId, conversationId, "SYSTEM", "System message");
+        Message userMsg = Message.create(tenantId, conversationId, "USER", "User message", MessageStatus.COMPLETED.name());
+        Message assistantMsg = Message.create(tenantId, conversationId, "ASSISTANT", "Assistant message", MessageStatus.COMPLETED.name());
+        Message systemMsg = Message.create(tenantId, conversationId, "SYSTEM", "System message", MessageStatus.COMPLETED.name());
         messageRepository.saveAll(List.of(userMsg, assistantMsg, systemMsg));
 
         // When

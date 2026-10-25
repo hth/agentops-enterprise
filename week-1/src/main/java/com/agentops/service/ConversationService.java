@@ -2,11 +2,13 @@ package com.agentops.service;
 
 import com.agentops.domain.conversation.Conversation;
 import com.agentops.repository.ConversationRepository;
+import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
 
 @Service
 public class ConversationService {
@@ -35,8 +37,9 @@ public class ConversationService {
         return conversationRepository.findByTenantIdAndUserId(tenantId, userId);
     }
 
-    public Conversation create(UUID tenantId, UUID userId, String title) {
-        return conversationRepository.save(Conversation.create(tenantId, userId, title));
+    @Async
+    public CompletableFuture<Conversation> create(UUID tenantId, UUID userId, String title) {
+        return CompletableFuture.completedFuture(conversationRepository.save(Conversation.create(tenantId, userId, title)));
     }
 
     public void delete(UUID id) {

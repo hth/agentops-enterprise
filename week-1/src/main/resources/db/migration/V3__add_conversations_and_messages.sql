@@ -44,7 +44,7 @@ CREATE TABLE messages (
           REFERENCES conversations (id, tenant_id),
 
     CONSTRAINT chk_messages_role
-      CHECK (role IN ('USER', 'ASSISTANT', 'SYSTEM'))
+      CHECK (role IN ('PLATFORM_ADMIN', 'TENANT_ADMIN', 'EMPLOYEE'))
 );
 
 CREATE INDEX idx_messages_conversation_created

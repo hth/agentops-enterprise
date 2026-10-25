@@ -25,11 +25,9 @@ public class SpringAiChatService implements AiService {
 
         try {
             var promptBuilder = chatClient.prompt();
-
             if (StringUtils.hasText(request.systemPrompt())) {
                 promptBuilder = promptBuilder.system(request.systemPrompt());
             }
-
             String answer = promptBuilder
                     .user(request.userMessage())
                     .call()
@@ -38,9 +36,7 @@ public class SpringAiChatService implements AiService {
             if (!StringUtils.hasText(answer)) {
                 throw new AiServiceException("The AI provider returned an empty response");
             }
-
             return new AiResponse(answer, "configured-model");
-
         } catch (AiServiceException ex) {
             throw ex;
         } catch (Exception ex) {

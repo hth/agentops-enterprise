@@ -1,7 +1,10 @@
 package com.agentops.domain.conversation;
 
+import com.agentops.common.MessageStatus;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
@@ -27,6 +30,9 @@ public class Message {
     @Column(name = "content", length = 300)
     private String content;
 
+    @Column(name = "status", nullable = false)
+    private String status;
+
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 
@@ -34,15 +40,22 @@ public class Message {
         // Required by JPA
     }
 
-    public static Message create(UUID tenantId, UUID conversationId, String role, String content) {
+    public static Message create(UUID tenantId, UUID conversationId, String role, String content, String status) {
         Message message = new Message();
         message.setId(UUID.randomUUID());
         message.setTenantId(tenantId);
         message.setConversationId(conversationId);
         message.setRole(role);
         message.setContent(content);
+        message.setStatus(status);
         message.setCreatedAt(Instant.now());
         return message;
+    }
+
+    public Message update(String content, String status) {
+        this.content = content;
+        this.status = status;
+        return this;
     }
 
     public UUID getId() {
@@ -63,6 +76,10 @@ public class Message {
 
     public String getContent() {
         return content;
+    }
+
+    public String getStatus() {
+        return status;
     }
 
     public Instant getCreatedAt() {
@@ -87,6 +104,10 @@ public class Message {
 
     public void setContent(String content) {
         this.content = content;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
     }
 
     public void setCreatedAt(Instant createdAt) {

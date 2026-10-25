@@ -1,4 +1,6 @@
 package com.agentops.api.dto;
 
-public record GenerateResponse(String answer) {
+import java.util.UUID;
+
+public record GenerateResponse(UUID conversationId, String answer, String status) {
 }

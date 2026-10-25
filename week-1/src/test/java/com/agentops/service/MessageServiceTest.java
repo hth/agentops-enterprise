@@ -1,5 +1,6 @@
 package com.agentops.service;
 
+import com.agentops.common.MessageStatus;
 import com.agentops.domain.conversation.Message;
 import com.agentops.repository.MessageRepository;
 import org.junit.jupiter.api.BeforeEach;
@@ -38,7 +39,7 @@ class MessageServiceTest {
         tenantId = UUID.randomUUID();
         conversationId = UUID.randomUUID();
         messageId = UUID.randomUUID();
-        message = Message.create(tenantId, conversationId, "USER", "Hello World");
+        message = Message.create(tenantId, conversationId, "USER", "Hello World", MessageStatus.COMPLETED.name());
     }
 
     @Test
@@ -67,7 +68,7 @@ class MessageServiceTest {
     @Test
     @DisplayName("Should find messages by conversation ID")
     void shouldFindByConversationId() {
-        Message msg2 = Message.create(tenantId, conversationId, "ASSISTANT", "Hi there!");
+        Message msg2 = Message.create(tenantId, conversationId, "ASSISTANT", "Hi there!", MessageStatus.COMPLETED.name());
         when(messageRepository.findByConversationId(conversationId)).thenReturn(List.of(message, msg2));
 
         List<Message> results = messageService.findByConversationId(conversationId);
@@ -105,7 +106,7 @@ class MessageServiceTest {
         String content = "How do I test this?";
         when(messageRepository.save(any(Message.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
-        Message created = messageService.create(tenantId, conversationId, role, content);
+        Message created = messageService.create(tenantId, conversationId, role, content, MessageStatus.COMPLETED.name()).join();
 
         assertThat(created).isNotNull();
         assertThat(created.getTenantId()).isEqualTo(tenantId);

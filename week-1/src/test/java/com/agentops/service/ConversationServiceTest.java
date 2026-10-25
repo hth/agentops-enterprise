@@ -107,7 +107,7 @@ class ConversationServiceTest {
         String title = "New Chat";
         when(conversationRepository.save(any(Conversation.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
-        Conversation created = conversationService.create(tenantId, userId, title);
+        Conversation created = conversationService.create(tenantId, userId, title).join();
 
         assertThat(created).isNotNull();
         assertThat(created.getTenantId()).isEqualTo(tenantId);
